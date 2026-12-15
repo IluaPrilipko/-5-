@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машинка на CSS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    header, footer { padding: 20px; }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { margin: 0; font-size: 14px; }
+    .scene {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: #e5f3ff;
+      border-bottom: 6px solid #777;
+    }
+    .car {
+      position: absolute;
+      bottom: 15px;
+      width: 200px;
+      height: 50px;
+      border-radius: 10px;
+      background: tomato;
+      animation: drive 3s linear forwards;
+    }
+    .roof {
+      position: absolute;
+      top: -40px;
+      left: 45px;
+      width: 100px;
+      height: 40px;
+      border-radius: 15px 15px 0 0;
+      background: tomato;
+    }
+    .roof::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      width: 80px;
+      height: 25px;
+      background: #e5f3ff;
+    }
+    .wheel {
+      position: absolute;
+      bottom: -15px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #333;
+    }
+    .back { left: 25px; }
+    .front { right: 25px; }
+    @keyframes drive {
+      from { left: -200px; }
+      to { left: calc(100vw - 200px - 50px); }
+    }
+    button { padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Машинка</h1>
+    <p>Ширина — 200px, отступ справа — 50px.</p>
+  </header>
+  <main class="scene" aria-label="Машинка выезжает слева и останавливается справа">
+    <div class="car" role="img" aria-label="Оранжевая легковая машинка">
+      <div class="roof"></div>
+      <div class="wheel back"></div>
+      <div class="wheel front"></div>
+    </div>
+  </main>
+  <footer>
+    <button type="button" onclick="replay()">Ещё раз</button>
+  </footer>
+  <script>
+    function replay() {
+      const car = document.querySelector('.car');
+      car.style.animation = 'none';
+      void car.offsetWidth;
+      car.style.animation = '';
+    }
+  </script>
+</body>
+</html>
